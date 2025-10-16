@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vulkameter Desktop</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Plotly -->
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <!-- jQuery & Select2 -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  <style>html,body,main{height:100%;}</style>
+</head>
+<body class="bg-white text-gray-800">
+  <main class="h-full flex flex-col">
+    <!-- Tabs -->
+    <nav class="border-b border-gray-200">
+      <ul class="flex -mb-px" id="tabNav" role="tablist">
+        <li class="mr-2"><button class="tab-btn inline-block p-4 border-b-2 rounded-t-lg text-lg font-semibold active" data-tab="tab1">Input</button></li>
+        <li class="mr-2"><button class="tab-btn inline-block p-4 border-b-2 rounded-t-lg text-lg font-semibold" data-tab="tab2">NG Plots</button></li>
+        <li><button class="tab-btn inline-block p-4 border-b-2 rounded-t-lg text-lg font-semibold" data-tab="tab3">SP Plots</button></li>
+      </ul>
+    </nav>
+
+    <!-- Tab 1: Setup -->
+    <section id="tab1" class="p-6 flex-1 overflow-auto">
+      <h1 class="text-3xl font-bold mb-6">Select Test Keys</h1>
+      <div class="mb-4">
+        <label class="block text-lg font-semibold mb-2" for="testKeys">Test Keys:</label>
+        <select id="testKeys" class="w-full" multiple="multiple" style="width:100%;"></select>
+      </div>
+      <div class="mb-4">
+        <label class="block text-lg font-semibold mb-2" for="figureKeys">Select Figure Keys:</label>
+        <div class="flex space-x-2 mb-1">
+          <button id="selectAllFigures" class="px-3 py-1 border rounded bg-gray-100 hover:bg-gray-200">Select All</button>
+          <button id="clearAllFigures" class="px-3 py-1 border rounded bg-gray-100 hover:bg-gray-200">Clear All</button>
+        </div>
+        <select id="figureKeys" class="w-full h-40 border resize-none" multiple></select>
+      </div>
+      <div class="space-x-4">
+        <button id="plotBtn" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Plot</button>
+        <button id="otherPlotsBtn" class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">Other Plots</button>
+      </div>
+    </section>
+
+    <!-- Tab 2: NG Plots -->
+    <section id="tab2" class="hidden p-6 flex-1 overflow-auto">
+      <h2 class="text-2xl font-bold mb-4">NG Plots</h2>
+      <div id="ngPlotsContainer" class="space-y-8"></div>
+    </section>
+
+    <!-- Tab 3: SP Plots -->
+    <section id="tab3" class="hidden p-6 flex-1 overflow-auto">
+      <h2 class="text-2xl font-bold mb-4">SP Plots</h2>
+      <div id="spPlotsContainer" class="space-y-8"></div>
+    </section>
+  </main>
+
+  <!-- External project scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
